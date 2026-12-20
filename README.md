@@ -33,6 +33,34 @@ Ce dépôt reconstruit **les mêmes briques avec LangChain, Deep Agents et LangS
 
 Le programme de l'examen vient du guide d'examen officiel, en PDF sur la [page de la certification LCAE](https://academy.langchain.com/pages/certifications-lcae) : 40 QCM, quatre domaines (Build, Test, Deploy, Monitor) à 25 % chacun.
 
+## Suivre la construction
+
+Chaque brique terminée reçoit un tag git annoté `brique-NN-<nom>` (NN sur deux chiffres, nom en minuscules avec tirets). Une brique bonus, tirée d'un exemple officiel, reçoit `bonus-<nom>`. Ces tags sont distincts des versions `vX.Y.Z` du projet.
+
+| Tag | Brique |
+|---|---|
+| `brique-01-llm-memoire` | LLM nu, prompt système, mémoire |
+| `brique-02-outils` | Outils |
+| `brique-03-rag` | RAG ou recherche agentique, garde-fous |
+| `brique-04-mcp` | MCP |
+| `brique-05-skills-hooks` | Skills, hooks |
+| `brique-06-sous-agent` | Sous-agent |
+| `brique-07-contexte-long` | Contexte long |
+| `brique-08-cache` | Cache |
+| `brique-09-evaluer` | Évaluer |
+| `brique-10-deployer` | Déployer |
+| `brique-11-surveiller` | Surveiller |
+
+Pour remonter l'historique comme un cours :
+
+```bash
+git tag -l "brique-*" -n3                         # lister les briques et leur message
+git switch --detach brique-02-outils              # se placer dans l'état d'une brique
+git diff brique-01-llm-memoire brique-02-outils   # voir ce que la brique ajoute
+```
+
+La version de `deepagents` de chaque brique est notée dans [NOTES.md](NOTES.md). Le script `scripts/tag-brique.ps1` crée le tag et affiche la ligne à y reporter.
+
 ## Installation
 
 Pour le développement, avec [uv](https://docs.astral.sh/uv/) et Python 3.13 :
