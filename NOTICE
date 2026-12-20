@@ -1,0 +1,11 @@
+HarnessLab Deep Agents
+Copyright 2026 Anaël Yahi
+https://github.com/Aliquanto3/harness-lab-deepagents
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+If you redistribute this project or a work derived from it, keep this NOTICE file
+and credit "HarnessLab Deep Agents, by Anaël Yahi" with a link to the repository above.
+
+Content reused from HarnessLab (https://github.com/Aliquanto3/harness-lab),
+also by Anaël Yahi under the Apache License 2.0: scenarios, prompts, skills,
+local MCP server and agent evaluation cases, as noted where they are copied.

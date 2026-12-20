@@ -1,0 +1,25 @@
+[project]
+name = "harness-lab-deepagents"
+version = "0.0.0"
+description = "HarnessLab's building blocks rebuilt by hand with LangChain, Deep Agents and LangSmith."
+readme = "README.md"
+requires-python = ">=3.13"
+license = "Apache-2.0"
+dependencies = [
+    "deepagents>=0.7.53",
+    "langchain>=1.7.0",
+    "langchain-mcp-adapters>=0.3.2",
+    "langsmith>=0.18.0",
+    "python-dotenv>=1.2.4",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.23,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "langgraph-cli[inmem]>=0.5.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
