@@ -59,7 +59,7 @@ git switch --detach brique-02-outils              # se placer dans l'état d'une
 git diff brique-01-llm-memoire brique-02-outils   # voir ce que la brique ajoute
 ```
 
-La version de `deepagents` de chaque brique est notée dans [NOTES.md](NOTES.md). Le script `scripts/tag-brique.ps1` crée le tag et affiche la ligne à y reporter.
+La version de `deepagents` de chaque brique est notée dans [NOTES.md](NOTES.md). Des questions de révision au format de l'examen, par brique, sont prévues dans [docs/revision/](docs/revision/README.md). Le script `scripts/tag-brique.ps1` crée le tag et affiche la ligne à y reporter.
 
 ## Installation
 
@@ -82,4 +82,4 @@ Distribué sous [licence Apache 2.0](LICENSE). Conservez le fichier [NOTICE](NOT
 
 ## English summary
 
-**Status: in development, not usable yet.** This repository rebuilds the building blocks of [HarnessLab](https://github.com/Aliquanto3/harness-lab) (memory, system prompt, tools, RAG, MCP, skills, hooks, sub-agent, context compression, cache) by hand with LangChain, Deep Agents and LangSmith. It covers the whole agent lifecycle: build, test, deploy and monitor. It reuses HarnessLab's content (scenarios, prompts, skills, eval cases), not its code. Each HarnessLab training module becomes a LangSmith *assistant*, a named configuration of a single configurable agent. The code is written by hand, with AI used only to explain, review and quiz, as preparation for the LangChain Certified Agent Engineer exam. The roadmap maps each step to the four LCAE exam domains. Licensed under Apache 2.0.
+**Status: in development, not usable yet.** This repository rebuilds the building blocks of [HarnessLab](https://github.com/Aliquanto3/harness-lab) (memory, system prompt, tools, RAG, MCP, skills, hooks, sub-agent, context compression, cache) by hand with LangChain, Deep Agents and LangSmith. It covers the whole agent lifecycle: build, test, deploy and monitor. It reuses HarnessLab's content (scenarios, prompts, skills, eval cases), not its code. Each HarnessLab training module becomes a LangSmith *assistant*, a named configuration of a single configurable agent. The code is written by hand, with AI used only to explain, review and quiz, as preparation for the LangChain Certified Agent Engineer exam. The roadmap maps each step to the four LCAE exam domains, and review questions per block (exam format) are planned under `docs/revision/`. Licensed under Apache 2.0.
