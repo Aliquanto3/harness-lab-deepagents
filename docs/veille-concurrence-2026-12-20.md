@@ -32,7 +32,7 @@
 
 ## Programme de la certification LCAE
 
-Source officielle : 40 QCM en 120 min, 28/40 pour réussir, quatre domaines à 25 % (construire, tester, déployer, surveiller). Les sous-thèmes viennent d'un site tiers (CertSafari), à recouper avec le guide d'examen PDF de l'Academy.
+Source officielle : 40 QCM en 120 min, 28/40 pour réussir, quatre domaines à 25 % (construire, tester, déployer, surveiller). Sous-thèmes confirmés par le guide d'examen officiel (PDF lié depuis la page LCAE), identiques au blueprint CertSafari.
 
 | Domaine | Sous-thèmes (tiers) | Déjà dans la feuille de route | Manque |
 |---|---|---|---|
@@ -55,7 +55,7 @@ Classées par rapport gain/effort.
 ## Sources
 
 - https://academy.langchain.com/pages/certifications-lcae
-- https://www.certsafari.com/langchain/certified-agent-engineer (blueprint tiers, non officiel)
+- https://www.certsafari.com/langchain/certified-agent-engineer (blueprint tiers, confirmé par le guide d'examen officiel)
 - https://academy.langchain.com/ et https://github.com/langchain-ai/langchain-academy
 - https://github.com/langchain-ai/deep-agents-from-scratch
 - https://github.com/langchain-ai/deepagents (dossier `examples`, release v0.7.53)
