@@ -14,7 +14,7 @@ Source : guide d'examen officiel (PDF lié depuis la [page de la certification L
 
 - 40 QCM en anglais, 120 minutes, seuil de réussite 28/40.
 - Quatre domaines : Build, Test, Deploy, Monitor.
-- Documentation permise : docs.langchain.com, references.langchain.com, smith.langchain.com, academy.langchain.com. Interdits : recherche web générale, outils d'IA (y compris l'assistant IA de docs.langchain.com), second écran.
+- Documentation permise : docs.langchain.com, reference.langchain.com (le guide écrit « references.langchain.com », domaine inexistant, vérifié le 2026-12-20), smith.langchain.com, academy.langchain.com. Interdits : recherche web générale, outils d'IA (y compris l'assistant IA de docs.langchain.com), second écran.
 - Une organisation LangSmith est fournie : certaines questions se résolvent en y naviguant.
 
 ## Index des briques

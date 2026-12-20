@@ -2,7 +2,7 @@
 
 Fiche de méthode pour les semaines 6 et 7. Elle couvre le domaine Test du guide d'examen LCAE officiel (PDF lié depuis la [page de la certification LCAE](https://academy.langchain.com/pages/certifications-lcae)), en particulier « reading results without overfitting to noise ». Elle ne contient aucun code à exécuter, seulement des références d'API citées depuis la doc : le dataset, l'évaluateur et le script d'expérience sont écrits par Anaël.
 
-Faits LangSmith vérifiés dans la documentation le 2026-12-20. Tout détail non vérifié est marqué « à vérifier ». Sites permis à l'examen : voir [docs/revision/README.md](../revision/README.md), qui cite le guide d'examen officiel (lu le 2026-12-20).
+Faits vérifiés le 2026-12-20 dans la documentation et la page de prix de LangSmith, et dans le code des SDK installés. Tout détail non vérifié est marqué « à vérifier ». Sites permis à l'examen : voir [docs/revision/README.md](../revision/README.md), qui cite le guide d'examen officiel (lu le 2026-12-20).
 
 ## 1. Question posée
 
@@ -26,7 +26,7 @@ Une expérience LangSmith par brique et par version.
 
 - Appel documenté : `client.evaluate(target, data=..., evaluators=[...], experiment_prefix="...", max_concurrency=2)`. Le nom de l'expérience est le préfixe plus un suffixe généré. Source : [evaluation quickstart](https://docs.langchain.com/langsmith/evaluation-quickstart).
 - Préfixes : `brique-02-create_agent` et `brique-02-deepagents`, par exemple.
-- Métadonnées à poser : `brique`, `version`, `deepagents_version`, `modele`, `temperature`. Le paramètre exact de `evaluate` pour les passer est à vérifier dans la doc. La doc renvoie à la section sur l'ajout de métadonnées de [filter-experiments-ui](https://docs.langchain.com/langsmith/filter-experiments-ui).
+- Métadonnées à poser : `brique`, `version`, `deepagents_version`, `modele`, `temperature`, avec le paramètre `metadata` (un dictionnaire) de `evaluate`, documenté comme les métadonnées attachées à l'expérience ([référence de `evaluate`](https://reference.langchain.com/python/langsmith/evaluation/_runner/evaluate), exemple d'appel dans [filter-experiments-ui](https://docs.langchain.com/langsmith/filter-experiments-ui)). Ces clés servent ensuite à filtrer et à regrouper les expériences.
 - Répétitions : `num_repetitions=3`, paramètre documenté de `evaluate` et `aevaluate`. Source : [repetition](https://docs.langchain.com/langsmith/repetition).
 - Comparaison : vue de comparaison d'expériences, avec les vues Compact, Full et Diff (Diff pour 2 expériences) et « Set as source experiment », qui colore régressions et améliorations par clé de feedback. Source : [compare-experiment-results](https://docs.langchain.com/langsmith/compare-experiment-results).
 
@@ -34,14 +34,14 @@ Une expérience LangSmith par brique et par version.
 
 | Mesure | Où la lire dans LangSmith |
 |---|---|
-| Tokens d'entrée, de sortie, lus en cache | Arbre de trace : `usage_metadata` (`input_tokens`, `output_tokens`, `total_tokens`, `input_token_details` avec `cache_read` et `cache_creation`). Colonnes de métriques de l'expérience : à vérifier dans l'interface. |
-| Nombre d'appels au modèle | Arbre de trace : compter les runs de type LLM. Colonne dédiée : à vérifier dans l'interface. |
-| Nombre d'appels d'outils | Arbre de trace : compter les runs de type outil (à vérifier dans l'interface : les outils intégrés de `deepagents` apparaissent-ils tous comme runs d'outil ?). |
-| Latence | Latence de chaque run dans la trace ou dans les colonnes de l'expérience (à vérifier dans l'interface). Par scénario : médiane et étendue (min-max) des 3 répétitions. p90 seulement sur l'ensemble des exécutions d'une expérience (brique × version, 15 avec 5 scénarios), en signalant que 15 valeurs restent peu. À calculer par Anaël. |
+| Tokens d'entrée, de sortie, lus en cache | Table de l'expérience : la doc range le coût, les nombres de tokens, la latence et le statut parmi les colonnes par défaut ([Analyze an experiment](https://docs.langchain.com/langsmith/analyze-an-experiment)). Détail par type (entrée, sortie, cache) : arbre de trace, `usage_metadata` (`input_tokens`, `output_tokens`, `total_tokens`, `input_token_details` avec `cache_read` et `cache_creation`), source [cost-tracking](https://docs.langchain.com/langsmith/cost-tracking). |
+| Nombre d'appels au modèle | Arbre de trace : compter les runs de type `llm`. Le traceur LangSmith enregistre chaque appel d'un modèle de chat comme run `llm` (vérifié dans le code de `langchain_core` 1.9.5, `tracers/langchain.py`). La doc ne décrit pas de colonne dédiée. |
+| Nombre d'appels d'outils | Arbre de trace : compter les runs de type `tool` (valeurs possibles de `run_type` : `tool`, `chain`, `llm`, `retriever`, `embedding`, `prompt`, `parser`, d'après le SDK `langsmith` 0.18.0). Les outils intégrés de `deepagents` (outils de fichiers, `write_todos`, `task`) sont des outils LangChain, donc tracés comme runs `tool` (vérifié dans le code de deepagents 0.7.53 et de langchain). |
+| Latence | Colonne de latence de la table de l'expérience (même source que les tokens). Par scénario : médiane et étendue (min-max) des 3 répétitions. p90 seulement sur l'ensemble des exécutions d'une expérience (brique × version, 15 avec 5 scénarios), en signalant que 15 valeurs restent peu. À calculer par Anaël sur l'export **Download as CSV** de l'expérience (toutes les colonnes, 5 000 lignes au plus). |
 | Coût estimé | Calculé par LangSmith depuis les tokens et sa table de prix, d'après `ls_provider` et `ls_model_name`. Les lectures de cache sont tarifées à part. Un changement de prix ne recalcule pas les traces déjà enregistrées. Source : [cost-tracking](https://docs.langchain.com/langsmith/cost-tracking). |
 | Taux de réussite | Score de feedback d'un évaluateur par code (« tâche terminée »), affiché dans la table de l'expérience. |
 
-La doc consultée ne décrit d'agrégation entre répétitions que pour les scores de feedback : la table affiche leur moyenne, et un clic montre les runs et l'écart type. Ces agrégats se calculent donc à partir des traces, ou se lisent dans l'interface si elle les propose (à vérifier).
+Agrégats : avec des répétitions, la table affiche la moyenne de chaque score de feedback, et un clic montre les runs et l'écart type ([repetition](https://docs.langchain.com/langsmith/repetition)). Pour la latence, les tokens et le coût, la doc ne décrit pas d'agrégat par répétition. **Group by** sur une métadonnée (par exemple `version`) affiche, pour chaque groupe, la moyenne des scores de feedback, la latence, le total de tokens et le coût ([Analyze an experiment](https://docs.langchain.com/langsmith/analyze-an-experiment)) : une vue d'ensemble utile, mais la médiane, l'étendue et le p90 se calculent sur l'export CSV.
 
 ## 6. Lecture des résultats
 
@@ -83,10 +83,11 @@ Coût :
 Réserves :
 
 - Le cache de prompt réduit ces montants : les lectures de cache sont moins chères que l'entrée. Les écritures de cache ont un tarif propre, non compté ici.
+- Haiku 5.5 coûte plus cher pour une requête de plus de 100 000 tokens (0,50 $ en entrée et 2,50 $ en sortie par million) ; les requêtes d'une exécution restent ici bien en dessous ([page de prix d'Anthropic](https://platform.claude.com/docs/en/about-claude/pricing), relevée le 2026-12-20).
 - Le modèle principal n'est pas encore choisi : c'est une décision ouverte du plan.
 - Ce sont des hypothèses. À remesurer après la première brique, et à remplacer par les valeurs de LangSmith.
 
-Quota LangSmith : le plan Developer gratuit (1 siège) donne 5 000 traces par mois (relevé le 2026-12-20, à revérifier sur la page de prix de LangSmith), partagées avec les labs des cours. Une campagne fait 240 exécutions, donc au moins 240 traces. Si les runs d'évaluateurs comptent comme des traces séparées (à vérifier), on arrive à environ 480 (un évaluateur par exécution). Dans les deux cas, la campagne reste très en dessous du quota, mais chaque nouvelle campagne s'ajoute au total du mois.
+Quota LangSmith : le plan Developer (un siège gratuit) inclut 5 000 traces de base par mois. Sans carte bancaire enregistrée, l'ingestion s'arrête à cette limite ; avec une carte, le surplus est facturé ([page de prix](https://www.langchain.com/pricing) et [billing](https://docs.langchain.com/langsmith/billing), relevées le 2026-12-20). Ce quota est partagé avec les labs des cours. Une campagne fait 240 exécutions, donc au moins 240 traces. Les évaluateurs sont tracés dans un projet `evaluators` (le paramètre `disable_evaluator_tracing` de `evaluate` l'évite), et la FAQ de prix compte comme trace toute exécution d'un agent, d'un évaluateur ou du playground : compter environ 480 traces avec un évaluateur par exécution. Les runs d'expériences sont créés en rétention étendue par défaut (180 jours au lieu de 14), qui est comptée à part dans la facturation ([usage-and-billing](https://docs.langchain.com/langsmith/usage-and-billing)). La campagne reste très en dessous du quota, mais chaque nouvelle campagne s'ajoute au total du mois.
 
 ## 8. Pas à pas pour Anaël
 

@@ -2,7 +2,7 @@
 
 Fiche de méthode pour la semaine 7. Elle couvre le sous-thème d'examen « Evaluator alignment » de la LCAE, listé dans le domaine Test du guide d'examen officiel (PDF lié depuis la [page de la certification LCAE](https://academy.langchain.com/pages/certifications-lcae), lu le 2026-12-20 ; voir aussi [docs/revision/README.md](../revision/README.md)). Elle ajoute ce que LangSmith ne montre pas : l'accord corrigé du hasard (kappa de Cohen). Elle ne contient aucun code : le juge et le calcul sont écrits par Anaël.
 
-Faits LangSmith vérifiés dans la documentation le 2026-12-20. Sites permis à l'examen (même guide) : smith.langchain.com, docs.langchain.com, references.langchain.com, academy.langchain.com.
+Faits LangSmith vérifiés dans la documentation le 2026-12-20. Sites permis à l'examen (même guide) : smith.langchain.com, docs.langchain.com, reference.langchain.com (le guide écrit « references.langchain.com », domaine inexistant, vérifié le 2026-12-20), academy.langchain.com.
 
 ## 1. Pourquoi
 
@@ -75,8 +75,11 @@ Le kappa dépend de la répartition des classes et du nombre d'exemples : avec 2
 1. Constituer 20 exemples équilibrés (10 / 10) depuis `agent_cases.yaml` de HarnessLab ([content/agent_cases.yaml](https://github.com/Aliquanto3/harness-lab/blob/main/content/agent_cases.yaml)), représentatifs de l'usage réel.
 2. Envoyer les runs ou les expériences dans une file d'annotation avec **Add to Queue**, puis noter chaque exemple (verdict humain). Doc : [Align Evaluator](https://docs.langchain.com/langsmith/improve-judge-evaluator-feedback).
 3. Ajouter les exemples notés avec **Add to Reference Dataset**. Même doc.
-4. Ouvrir l'**Evaluator Playground**, lancer **Start Alignment**, lire le score d'alignement, corriger le prompt du juge, recommencer. Les modifications du prompt ne sont pas enregistrées par défaut : les sauvegarder explicitement (emplacement exact du bouton : à vérifier dans l'interface). Même doc.
-5. Exporter les verdicts juge et humain. La doc consultée ne décrit pas d'export : procédure à vérifier dans l'interface, en partant de [Align Evaluator](https://docs.langchain.com/langsmith/improve-judge-evaluator-feedback).
+4. Ouvrir l'**Evaluator Playground**, lancer **Start Alignment**, lire le score d'alignement, corriger le prompt du juge, recommencer. Les modifications du prompt ne sont pas enregistrées par défaut : la doc conseille de sauvegarder régulièrement, sans nommer le bouton (vérifié le 2026-12-20) ; le repérer dans l'interface. Même doc.
+5. Exporter les verdicts juge et humain (doc vérifiée le 2026-12-20 ; aucun export direct des scores du Playground n'y est décrit) :
+   - verdicts humains : le dataset de référence se télécharge depuis **Datasets & Experiments**, en ouvrant le dataset puis **⋮** > **Download Dataset**, en CSV ou en JSONL ([Manage datasets](https://docs.langchain.com/langsmith/manage-datasets)) ;
+   - verdicts du juge : lancer le juge en expérience sur ce dataset, puis **Download as CSV** dans la vue de l'expérience ; le CSV contient toutes les colonnes, dont le feedback, dans la limite de 5 000 lignes ([Analyze an experiment](https://docs.langchain.com/langsmith/analyze-an-experiment)) ;
+   - rapprocher les deux fichiers exemple par exemple.
 6. Calculer le kappa. Code écrit par Anaël, 5 à 10 lignes (`sklearn.metrics.cohen_kappa_score` est une option). Ne pas l'écrire dans cette fiche.
 7. Consigner dans NOTES.md le pourcentage brut ET le kappa, avec la version du prompt du juge.
 
