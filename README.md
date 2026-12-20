@@ -25,13 +25,14 @@ Ce dépôt reconstruit **les mêmes briques avec LangChain, Deep Agents et LangS
 | | Build | Skills, hooks, contexte long, cache | `SKILL.md`, middleware, human in the loop, context engineering pour agents longs (résumé du contexte), cache de prompt | à faire |
 | | Build | Sous-agent | sous-agents Deep Agents | à faire |
 | Évaluer | Test | Évaluer l'agent | datasets LangSmith et ajout d'exemples, évaluateurs par code et LLM juge, expériences et lecture des résultats, évals en CI | à faire |
-| | Test | Fiabilité du juge | alignement de l'évaluateur, évaluateurs en ligne (online) contre hors ligne (offline) | à faire |
-| Déployer | Deploy | (nouveau) | Agent Server, vocabulaire graph, deployment, revision, assistant, thread, run | à faire |
-| | Deploy | (nouveau) | authentification et autorisation, secrets, multi-region serving, durabilité du stockage (checkpointer et store Postgres) | à faire |
+| | Test | (nouveau) : fiabilité du juge | alignement de l'évaluateur, évaluateurs en ligne (online) contre hors ligne (offline) | à faire |
+| Déployer | Deploy | (nouveau) | Agent Server, vocabulaire du déploiement (graph, deployment, revision, assistant, thread, run) | à faire |
+| | Deploy | (nouveau) | authentification et autorisation, secrets, service multi-région (multi-region serving), durabilité du stockage (checkpointer et store Postgres) | à faire |
 | Surveiller | Monitor | Dépense, cache | traces, threads, coûts, Online Evals, Insights, alertes | à faire |
 | | Monitor | (nouveau) | suivi du sentiment des utilisateurs | à faire |
 
-Le programme de l'examen vient du [guide d'examen officiel](https://academy.langchain.com/pages/certifications-lcae) de la certification LCAE : 40 QCM, quatre domaines (Build, Test, Deploy, Monitor) à 25 % chacun.
+Le programme de l'examen vient du guide d'examen officiel, en PDF sur la [page de la certification LCAE](https://academy.langchain.com/pages/certifications-lcae) : 40 QCM, quatre domaines (Build, Test, Deploy, Monitor) à 25 % chacun.
+
 ## Installation
 
 Pour le développement, avec [uv](https://docs.astral.sh/uv/) et Python 3.13 :

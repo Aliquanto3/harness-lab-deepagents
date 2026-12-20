@@ -34,12 +34,14 @@
 
 Source officielle : 40 QCM en 120 min, 28/40 pour réussir, quatre domaines à 25 % (construire, tester, déployer, surveiller). Sous-thèmes confirmés par le guide d'examen officiel (PDF lié depuis la page LCAE), identiques au blueprint CertSafari.
 
-| Domaine | Sous-thèmes (tiers) | Déjà dans la feuille de route | Manque |
+| Domaine | Sous-thèmes (guide officiel) | Déjà dans la feuille de route | Manque |
 |---|---|---|---|
 | Construire | `create_agent` vs `deepagents`, middleware, contexte des agents longs, `AGENTS.md` et `SKILL.md`, sandbox | Tout | — |
 | Tester | évaluateurs par code vs LLM juge, en ligne vs hors ligne, expériences, **alignement de l'évaluateur**, ajout d'exemples à un dataset | datasets, juges, expériences, CI | alignement de l'évaluateur, éval en ligne vs hors ligne |
 | Déployer | graphe, déploiement, **révision**, assistant, thread, run ; **service multi-région** ; secrets ; authentification vs autorisation ; **durabilité du stockage** | Agent Server, assistants, threads, auth, secrets | révisions et runs, multi-région, durabilité du stockage |
 | Surveiller | traces, threads, coûts et **sentiment des utilisateurs**, Online Evals vs Insights, alertes | Tout sauf le sentiment | suivi du sentiment |
+
+Ces manques sont repris dans la feuille de route du README (piste 1).
 
 ## Pistes d'inspiration
 
