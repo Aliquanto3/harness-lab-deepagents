@@ -37,7 +37,7 @@ Une expérience LangSmith par brique et par version.
 | Tokens d'entrée, de sortie, lus en cache | Arbre de trace : `usage_metadata` (`input_tokens`, `output_tokens`, `total_tokens`, `input_token_details` avec `cache_read` et `cache_creation`). Colonnes de métriques de l'expérience : à vérifier dans l'interface. |
 | Nombre d'appels au modèle | Arbre de trace : compter les runs de type LLM. Colonne dédiée : à vérifier dans l'interface. |
 | Nombre d'appels d'outils | Arbre de trace : compter les runs de type outil (à vérifier dans l'interface : les outils intégrés de `deepagents` apparaissent-ils tous comme runs d'outil ?). |
-| Latence | Latence de chaque run dans la trace ou dans les colonnes de l'expérience (à vérifier dans l'interface). Par scénario : médiane et étendue (min-max) des 3 répétitions. p90 seulement sur l'ensemble des 15 exécutions d'une expérience (brique × version), en signalant que 15 valeurs restent peu. À calculer par Anaël. |
+| Latence | Latence de chaque run dans la trace ou dans les colonnes de l'expérience (à vérifier dans l'interface). Par scénario : médiane et étendue (min-max) des 3 répétitions. p90 seulement sur l'ensemble des exécutions d'une expérience (brique × version, 15 avec 5 scénarios), en signalant que 15 valeurs restent peu. À calculer par Anaël. |
 | Coût estimé | Calculé par LangSmith depuis les tokens et sa table de prix, d'après `ls_provider` et `ls_model_name`. Les lectures de cache sont tarifées à part. Un changement de prix ne recalcule pas les traces déjà enregistrées. Source : [cost-tracking](https://docs.langchain.com/langsmith/cost-tracking). |
 | Taux de réussite | Score de feedback d'un évaluateur par code (« tâche terminée »), affiché dans la table de l'expérience. |
 
@@ -47,7 +47,7 @@ La doc consultée ne décrit d'agrégation entre répétitions que pour les scor
 
 Règle maison, volontairement prudente (ce n'est pas un test statistique) ; elle applique « reading results without overfitting to noise » du domaine Test du guide officiel :
 
-- Pour une mesure donnée, un écart entre `create_agent` et `deepagents` est **retenu** si, sur au moins 4 scénarios sur 5, les étendues min-max des 3 répétitions ne se chevauchent pas, et toujours dans le même sens. Sinon, il est **non concluant**.
+- Pour une mesure donnée, un écart entre `create_agent` et `deepagents` est **retenu** si, sur au moins 4 scénarios sur 5 (sur tous si la brique n'en a que 3 ou 4), les étendues min-max des 3 répétitions ne se chevauchent pas, et toujours dans le même sens. Sinon, il est **non concluant**.
 - Rapporter la médiane et l'étendue (min-max) de chaque scénario, jamais une valeur unique.
 - Alterner l'ordre des deux versions entre répétitions ou entre campagnes (le cache de prompt peut favoriser les exécutions qui suivent), et rapporter les lectures de cache à part.
 - Ne pas retoucher les prompts d'une brique sur ces scénarios entre les deux versions. Si une brique est retouchée, garder 1 ou 2 scénarios de contrôle jamais utilisés pour la mise au point (même principe que dans l'[alignement de l'évaluateur](alignement-evaluateur.md)).
