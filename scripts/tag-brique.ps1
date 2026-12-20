@@ -4,11 +4,11 @@ Cree le tag git annote d'une brique, avec les versions deepagents, langchain et 
 
 .DESCRIPTION
 Lit les versions dans uv.lock, refuse si l'arbre de travail n'est pas propre ou si le tag
-existe deja, puis cree un tag annote. Ne pousse jamais : affiche la commande a lancer et la
-ligne a reporter dans NOTES.md.
+existe deja, puis cree un tag annote sur HEAD (verifiez que HEAD est le commit de fin de
+brique). Ne pousse jamais : affiche la commande a lancer et la ligne a reporter dans NOTES.md.
 
 .PARAMETER Numero
-Numero de la brique (1 a 99). Ignore avec -Bonus.
+Numero de la brique (1 a 99). Incompatible avec -Bonus.
 
 .PARAMETER Nom
 Nom de la brique en kebab-case (ex. outils, rubric-middleware).
@@ -17,7 +17,7 @@ Nom de la brique en kebab-case (ex. outils, rubric-middleware).
 Cree un tag bonus-<nom>, sans numero.
 
 .PARAMETER DryRun
-N'ecrit rien : affiche le tag et son message.
+N'ecrit rien : affiche le tag et son message, et signale (avertissement) ce qui bloquerait le vrai lancement.
 
 .EXAMPLE
 .\scripts\tag-brique.ps1 -Numero 2 -Nom outils -DryRun
@@ -27,14 +27,17 @@ N'ecrit rien : affiche le tag et son message.
 #>
 [CmdletBinding()]
 param(
+    [Parameter(Mandatory = $true, ParameterSetName = 'Brique')]
     [ValidateRange(1, 99)]
-    [int]$Numero = 0,
+    [int]$Numero,
 
     [Parameter(Mandatory = $true)]
     [ValidatePattern('^[a-z0-9]+(-[a-z0-9]+)*$')]
     [string]$Nom,
 
+    [Parameter(Mandatory = $true, ParameterSetName = 'Bonus')]
     [switch]$Bonus,
+
     [switch]$DryRun
 )
 
@@ -43,10 +46,6 @@ $ErrorActionPreference = 'Stop'
 function Stop-Script([string]$Message) {
     Write-Error $Message
     exit 1
-}
-
-if (-not $Bonus -and $Numero -lt 1) {
-    Stop-Script "Indiquez -Numero (1 a 99), ou -Bonus."
 }
 
 $racine = Split-Path -Parent $PSScriptRoot
@@ -76,19 +75,20 @@ if ($Bonus) { $tag = "bonus-$Nom" } else { $tag = 'brique-{0:D2}-{1}' -f $Numero
 $date = Get-Date -Format yyyy-MM-dd
 $message = "Brique $tag ($date)`n`ndeepagents $($versions['deepagents'])`nlangchain $($versions['langchain'])`nlanggraph $($versions['langgraph'])"
 
-if ($DryRun) {
-    Write-Host "[DryRun] Tag : $tag"
-    Write-Host "[DryRun] Message :"
-    Write-Host $message
-    exit 0
-}
-
 Push-Location $racine
 try {
-    $etat = git status --porcelain
-    if ($etat) { Stop-Script "L'arbre de travail n'est pas propre : commitez d'abord." }
-    $existant = git tag -l $tag
-    if ($existant) { Stop-Script "Le tag $tag existe deja." }
+    $blocages = @()
+    if (git status --porcelain) { $blocages += "L'arbre de travail n'est pas propre : commitez d'abord." }
+    if (git tag -l $tag) { $blocages += "Le tag $tag existe deja." }
+
+    if ($DryRun) {
+        Write-Host "[DryRun] Tag : $tag"
+        Write-Host "[DryRun] Message :"
+        Write-Host $message
+        foreach ($b in $blocages) { Write-Warning "[DryRun] Le vrai lancement serait refuse : $b" }
+        exit 0
+    }
+    if ($blocages) { Stop-Script $blocages[0] }
 
     git tag -a $tag -m $message
     if ($LASTEXITCODE -ne 0) { Stop-Script "Echec de git tag." }
