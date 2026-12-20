@@ -39,7 +39,7 @@ uv sync
 Copy-Item .env.example .env
 ```
 
-Renseignez ensuite `.env` : une clé LangSmith (région EU par défaut) et la clé du fournisseur de modèle.
+Renseignez ensuite `.env` : une clé LangSmith (région US par défaut ; pour un compte EU, voir le commentaire de `.env.example`) et la clé du fournisseur de modèle.
 
 ## Licence
 
