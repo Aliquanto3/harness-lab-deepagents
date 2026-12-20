@@ -10,9 +10,11 @@ Après chaque brique, 5 questions au format de l'examen [LangChain Certified Age
 
 ## Format de l'examen (guide officiel)
 
+Source : guide d'examen officiel (PDF lié depuis la [page de la certification LCAE](https://academy.langchain.com/pages/certifications-lcae)), lu le 2026-12-20. Les 20 focus areas du tableau plus bas viennent du même guide.
+
 - 40 QCM en anglais, 120 minutes, seuil de réussite 28/40.
 - Quatre domaines : Build, Test, Deploy, Monitor.
-- Documentation permise : docs.langchain.com, reference.langchain.com, smith.langchain.com, academy.langchain.com. Aucune IA.
+- Documentation permise : docs.langchain.com, references.langchain.com, smith.langchain.com, academy.langchain.com. Interdits : recherche web générale, outils d'IA (y compris l'assistant IA de docs.langchain.com), second écran.
 - Une organisation LangSmith est fournie : certaines questions se résolvent en y naviguant.
 
 ## Index des briques
@@ -30,6 +32,8 @@ Après chaque brique, 5 questions au format de l'examen [LangChain Certified Age
 | Évaluer | `brique-09-evaluer.md` | à écrire |
 | Déployer | `brique-10-deployer.md` | à écrire |
 | Surveiller | `brique-11-surveiller.md` | à écrire |
+
+Une brique bonus s'appelle `bonus-<nom>.md`, avec le même format.
 
 ## Couverture des focus areas
 

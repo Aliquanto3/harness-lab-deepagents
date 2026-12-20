@@ -1,6 +1,6 @@
 # Gabarit des questions de révision
 
-Chaque brique terminée reçoit 5 questions au format de l'examen LCAE. Ce fichier donne les règles d'écriture et les blocs à copier. Le fichier d'une brique s'appelle `brique-NN-<nom>.md`, comme son tag git.
+Chaque brique terminée reçoit 5 questions au format de l'examen LCAE. Ce fichier donne les règles d'écriture et les blocs à copier. Le fichier d'une brique s'appelle `brique-NN-<nom>.md`, comme son tag git. Une brique bonus s'appelle `bonus-<nom>.md`, même format.
 
 ## Règles d'écriture
 
@@ -22,7 +22,7 @@ Chaque brique terminée reçoit 5 questions au format de l'examen LCAE. Ce fichi
 # Brique NN : <titre de la brique>
 
 - Tag git : `brique-NN-<nom>`
-- Brique : [<dossier ou fichier de la brique>](<lien relatif vers la brique>)
+- Brique : [<dossier ou fichier de la brique>](<lien relatif vers la brique, depuis `docs/revision/` : `../../<chemin>`>)
 
 <bloc question 1>
 
@@ -43,7 +43,7 @@ Chaque brique terminée reçoit 5 questions au format de l'examen LCAE. Ce fichi
 ### Question <n>
 
 - Domaine LCAE : <Build | Test | Deploy | Monitor>
-- Focus area officielle : <intitulé exact de la liste du guide>
+- Focus area officielle : <intitulé exact de la liste du guide d'examen officiel (PDF de la page LCAE, lu le 2026-12-20), reprise dans README.md>
 - Type : <concept | scénario | doc | LangSmith>
 - Version de `deepagents` vérifiée : <x.y.z>
 - Date : <AAAA-MM-JJ>
