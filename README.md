@@ -24,7 +24,7 @@ Ce dépôt reconstruit **les mêmes briques avec LangChain, Deep Agents et LangS
 | | Build | RAG ou recherche agentique, garde-fous | backends de fichiers, sandbox | à faire |
 | | Build | Skills, hooks, contexte long, cache | `SKILL.md`, middleware, human in the loop, context engineering pour agents longs (résumé du contexte), cache de prompt | à faire |
 | | Build | Sous-agent | sous-agents Deep Agents | à faire |
-| Évaluer | Test | Évaluer l'agent | datasets LangSmith et ajout d'exemples, évaluateurs par code et LLM juge, expériences et lecture des résultats, évals en CI | à faire |
+| Évaluer | Test | Évaluer l'agent | datasets LangSmith et ajout d'exemples, évaluateurs par code et LLM juge, expériences et lecture des résultats ([protocole de comparaison des briques](docs/protocoles/comparaison-briques.md)), évals en CI | à faire |
 | | Test | (nouveau) : fiabilité du juge | [alignement de l'évaluateur](docs/protocoles/alignement-evaluateur.md), évaluateurs en ligne (online) contre hors ligne (offline) | à faire |
 | Déployer | Deploy | (nouveau) | Agent Server, vocabulaire du déploiement (graph, deployment, revision, assistant, thread, run) | à faire |
 | | Deploy | (nouveau) | authentification et autorisation, secrets, service multi-région (multi-region serving), durabilité du stockage (checkpointer et store Postgres) | à faire |
