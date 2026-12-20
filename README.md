@@ -35,7 +35,7 @@ Le programme de l'examen vient du guide d'examen officiel, en PDF sur la [page d
 
 ## Suivre la construction
 
-Chaque brique terminée reçoit un tag git annoté `brique-NN-<nom>` (NN sur deux chiffres, nom en minuscules avec tirets). Une brique bonus, tirée d'un exemple officiel, reçoit `bonus-<nom>`. Ces tags sont distincts des versions `vX.Y.Z` du projet.
+Chaque brique terminée reçoit un tag git annoté `brique-NN-<nom>` (NN sur deux chiffres, nom en minuscules avec tirets). Une brique bonus, tirée d'un exemple officiel, reçoit `bonus-<nom>`. Ces tags sont distincts des versions `vX.Y.Z` du projet. Les exemples officiels candidats (briques bonus et cas de déploiement) sont décrits dans [docs/exemples-officiels.md](docs/exemples-officiels.md).
 
 | Tag | Brique |
 |---|---|
