@@ -9,5 +9,12 @@ Pour chaque brique : ce que `create_agent` fait seul, ce que `deepagents` ajoute
 | Tag | Version deepagents | Brique | `create_agent` | `deepagents` | Constat |
 |---|---|---|---|---|---|
 
+## Mesures
+
+Résultats de la campagne décrite dans le [protocole de comparaison des briques](docs/protocoles/comparaison-briques.md). Une ligne par brique mesurée (01 à 08), à remplir en semaine 7.
+
+| Brique | Tag | deepagents | Modèle | Tokens (`create_agent` / `deepagents`) | Appels | Latence médiane | Coût | Expérience LangSmith (lien) |
+|---|---|---|---|---|---|---|---|---|
+
 ## Journal des choix
 
