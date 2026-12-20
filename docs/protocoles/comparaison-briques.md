@@ -2,7 +2,7 @@
 
 Fiche de méthode pour les semaines 6 et 7. Elle couvre le domaine Test du guide d'examen LCAE officiel (PDF lié depuis la [page de la certification LCAE](https://academy.langchain.com/pages/certifications-lcae)), en particulier « reading results without overfitting to noise ». Elle ne contient aucun code à exécuter, seulement des références d'API citées depuis la doc : le dataset, l'évaluateur et le script d'expérience sont écrits par Anaël.
 
-Faits vérifiés le 2026-12-20 dans la documentation et la page de prix de LangSmith, et dans le code des SDK installés. Tout détail non vérifié est marqué « à vérifier ». Sites permis à l'examen : voir [docs/revision/README.md](../revision/README.md), qui cite le guide d'examen officiel (lu le 2026-12-20).
+Faits vérifiés le 2026-12-20 dans la documentation et la page de prix de LangSmith, et dans le code des SDK installés. Un détail non vérifié serait signalé comme tel. Sites permis à l'examen : voir [docs/revision/README.md](../revision/README.md), qui cite le guide d'examen officiel (lu le 2026-12-20).
 
 ## 1. Question posée
 

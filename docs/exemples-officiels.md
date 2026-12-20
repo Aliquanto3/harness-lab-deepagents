@@ -2,7 +2,7 @@
 
 Guide pour choisir quels exemples officiels lancer, et à quel moment du plan. Source : dossier `examples` de la branche principale de [langchain-ai/deepagents](https://github.com/langchain-ai/deepagents/tree/main/examples), relevé le 2026-12-20. Dernière version publiée : v0.7.53 du 2026-12-14. Les sorties sont hebdomadaires : revérifier le dossier et la version avant de lancer un exemple.
 
-Ce guide ne contient aucun code d'exemple et rien n'a été exécuté pour l'écrire. Les exemples sont lancés par Anaël. Les prérequis viennent des README des exemples ; les modèles, de leurs fichiers de code et de configuration (section 2).
+Ce guide ne contient aucun code d'exemple et rien n'a été exécuté pour l'écrire. Les exemples sont lancés par Anaël. Les prérequis viennent des README des exemples, sauf le plan LangSmith Plus, déduit de la page de prix de LangSmith (Agent Server réservé au plan Plus) ; les modèles viennent des fichiers de code et de configuration des exemples (section 2).
 
 Les libellés de sous-thèmes viennent des 20 focus areas du guide d'examen LCAE, listées dans [docs/revision/README.md](revision/README.md). Les semaines renvoient au plan de préparation (par exemple « semaine 7 du plan »).
 
@@ -37,9 +37,9 @@ Modèle fixé par chaque exemple (fichiers du dépôt deepagents, relevés le 20
 
 Estimations du 2026-12-20, à remesurer :
 
-- `rubric_middleware` et `async-subagent-server`, 3 exécutions chacun, environ 200 k tokens lus et 10 k écrits par exécution (cumul de tous les appels) : environ 0,20 $ en tout sur Haiku 5.5, 2 à 4 $ sur Sonnet 5.5. `rubric_middleware` laissé sur Sonnet 4.6 : environ 2 à 2,50 $ pour ses 3 exécutions.
+- `rubric_middleware` et `async-subagent-server`, 3 exécutions chacun, environ 200 k tokens lus et 10 k écrits par exécution (cumul de tous les appels) : environ 0,15 $ en tout sur Haiku 5.5, tant qu'aucune requête ne dépasse 100 000 tokens, et environ 3 $ sur Sonnet 5.5. `rubric_middleware` laissé sur Sonnet 4.6 : environ 2 à 2,50 $ pour ses 3 exécutions.
 - `better-harness` : à part, car sa boucle relance l'agent et les évals à chaque itération. Passer ses deux modèles sur Haiku 5.5 ou Sonnet 5.5, puis mesurer une seule itération (`--max-iterations 1`) avant la boucle complète (3 itérations dans l'exemple).
-- `deploy-*` : plan LangSmith Plus, 39 $ par siège et par mois, qui inclut un petit Agent Server serverless gratuit ([page de prix de LangSmith](https://www.langchain.com/pricing), relevée le 2026-12-20). Aucun README d'exemple ne parle de plan ni de coût. Sans surcoût si on reste dans le mois déjà prévu aux semaines 8 à 10 du plan.
+- `deploy-*` : plan LangSmith Plus, 39 $ par siège et par mois, qui inclut un petit Agent Server serverless sans surcoût ([page de prix de LangSmith](https://www.langchain.com/pricing), relevée le 2026-12-20). Aucun README d'exemple ne parle de plan ni de coût. Sans surcoût si on reste dans le mois déjà prévu aux semaines 8 à 10 du plan.
 - `deploy-content-writer` et `deploy-gtm-agent` demandent une clé OpenAI, déjà prévue pour les cours Evals et Monitoring. `deploy-content-writer` demande aussi un projet Supabase.
 
 ## 3. Règles
